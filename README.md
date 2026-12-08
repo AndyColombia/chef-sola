@@ -2,7 +2,7 @@
 
 **Chef Sola** es un chatbot con forma de pastelera animada que atiende los mensajes de los clientes de **Lindos Detalles**, un emprendimiento familiar de tortas y anchetas. Lee cada mensaje, reconoce qué quiere el cliente, anota los datos del pedido y responde con una animación según su estado de ánimo.
 
-👉 **Pruébala aquí:** [[COMPLETAR: enlace de GitHub Pages]] (por ejemplo `https://TU-USUARIO.github.io/chef-sola/`)
+👉 **Pruébala aquí:** https://andycolombia.github.io/chef-sola/
 
 ![Captura del chat con la Chef Sola](img/captura.png)
 
