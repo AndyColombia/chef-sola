@@ -1,10 +1,10 @@
 // =============================================================
-//  Chef Sola · Cerebro (NLP)
+//  Chef Katty · Cerebro (NLP)
 //  Hace en el navegador lo mismo que hicimos en Colab:
 //  limpiar → TF-IDF → regresión logística → extraer datos → responder
 // =============================================================
 
-const NOMBRE_CHEF = "Chef Sola";
+const NOMBRE_CHEF = "Chef Katty";
 const NEGOCIO = "Lindos Detalles";
 const UMBRAL_CONFIANZA = 0.35;   // por debajo de esto, la chef no adivina
 const WHATSAPP = "573506754398";  // número del equipo (con indicativo de Colombia, sin + ni espacios)

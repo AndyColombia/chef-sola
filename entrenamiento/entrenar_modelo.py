@@ -1,5 +1,5 @@
 # =============================================================
-#  Chef Sola · Entrenamiento del modelo y exportación a la web
+#  Chef Katty · Entrenamiento del modelo y exportación a la web
 #  Se puede correr en Google Colab (como una celda) o en VS Code.
 #  En VS Code, primero instala las librerías una sola vez en la Terminal:
 #      pip install pandas scikit-learn

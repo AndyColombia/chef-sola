@@ -1,10 +1,10 @@
-# 🎂 Chef Sola: asistente virtual de pedidos con NLP
+# 🎂 Chef Katty: asistente virtual de pedidos con NLP
 
-**Chef Sola** es un chatbot con forma de pastelera animada que atiende los mensajes de los clientes de **Lindos Detalles**, un emprendimiento familiar de tortas y anchetas. Lee cada mensaje, reconoce qué quiere el cliente, anota los datos del pedido y responde con una animación según su estado de ánimo.
+**Chef Katty** es un chatbot con forma de pastelera animada que atiende los mensajes de los clientes de **Lindos Detalles**, un emprendimiento familiar de tortas y anchetas. Lee cada mensaje, reconoce qué quiere el cliente, anota los datos del pedido y responde con una animación según su estado de ánimo.
 
 👉 **Pruébala aquí:** https://andycolombia.github.io/chef-sola/
 
-![Captura del chat con la Chef Sola](img/captura.png)
+![Captura del chat con la Chef Katty](img/captura.png)
 
 ## ¿Qué hace?
 
@@ -54,7 +54,7 @@ chef-sola/
 │   ├── mensajes_tortas.csv ← 488 mensajes simulados para entrenar
 │   └── mensajes_nuevos.csv ← 32 mensajes nuevos para la prueba final
 └── entrenamiento/
-    ├── Chef_Sola_NLP.ipynb ← notebook de Google Colab con todo el análisis
+    ├── Chef_Katty_NLP.ipynb ← notebook de Google Colab con todo el análisis
     └── entrenar_modelo.py  ← entrena el modelo y crea modelo.json
 ```
 
@@ -80,7 +80,7 @@ pip install -r requirements.txt
 python entrenamiento/entrenar_modelo.py
 ```
 
-El script crea `modelo.json` y `modelo.js`. El notebook `entrenamiento/Chef_Sola_NLP.ipynb` también se puede correr completo en VS Code (kernel: el `.venv` del proyecto); usa los archivos de `datos/` e `img/` sin tener que subirlos.
+El script crea `modelo.json` y `modelo.js`. El notebook `entrenamiento/Chef_Katty_NLP.ipynb` también se puede correr completo en VS Code (kernel: el `.venv` del proyecto); usa los archivos de `datos/` e `img/` sin tener que subirlos.
 
 ## Abrir la página en el computador
 

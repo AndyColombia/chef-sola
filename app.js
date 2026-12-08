@@ -1,5 +1,5 @@
 // =============================================================
-//  Chef Sola · Chat (lo que se ve en pantalla)
+//  Chef Katty · Chat (lo que se ve en pantalla)
 // =============================================================
 
 const chat = document.getElementById("chat");
@@ -32,7 +32,7 @@ function mensajeChef(r, mostrarEtiqueta = true) {
     ? `<div class="respuestas-rapidas"><button>Sí, por favor</button><button>No, gracias</button></div>` : "";
   chat.insertAdjacentHTML("beforeend",
     `<div class="fila">
-       <img class="avatar ${r.animo}" src="img/chef_cara.png" alt="Chef Sola ${r.animo}">
+       <img class="avatar ${r.animo}" src="img/chef_cara.png" alt="Chef Katty ${r.animo}">
        <div><div class="burbuja chefb"><span class="nombre">${NOMBRE_CHEF}</span> ${EMOJI[r.animo]}<br>${r.texto}</div>${botones}${etiqueta}</div>
      </div>`);
   bajar();
