@@ -137,3 +137,16 @@ body {
   .pie { display: none; }
   .avatar { width: 48px; height: 48px; }
 }
+
+/* ---------- Pasar con una persona (WhatsApp) ---------- */
+.respuestas-rapidas { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+.respuestas-rapidas button {
+  border: 1px solid var(--rosado); background: white; color: var(--rosado-oscuro);
+  border-radius: 999px; padding: 6px 14px; font-size: 13px; cursor: pointer; transition: .2s;
+}
+.respuestas-rapidas button:hover { background: var(--rosado); color: white; }
+.boton-whatsapp {
+  display: inline-block; margin-top: 8px; padding: 8px 16px; border-radius: 999px;
+  background: #25D366; color: white; font-weight: bold; text-decoration: none; transition: .2s;
+}
+.boton-whatsapp:hover { background: #1DA851; }

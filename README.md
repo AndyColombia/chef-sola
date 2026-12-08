@@ -16,15 +16,17 @@
 | "mejor cámbienme el flan por una de 3 leches" | **Cambio** | Avisa al equipo 📝 |
 | "la torta llegó aplastada" | **Opinión** | Pide disculpas 😔 |
 | "hola buenas tardes" | **Otro** (saludo) | Saluda y cuenta en qué ayuda 😊 |
-| "aceptan tarjeta?" | **Otro** | Pasa la conversación a una persona 📝 |
-| "a qué hora abren?" | *No está segura* | Pasa la conversación a una persona 🤔 |
+| "aceptan tarjeta?" | **Otro** | Ofrece pasar con una persona por WhatsApp 📝 |
+| "a qué hora abren?" | *No está segura* | Ofrece pasar con una persona por WhatsApp 🤔 |
+| "sí" (después de la oferta) | *Regla* | Muestra el botón **💬 Hablar por WhatsApp** con la pregunta ya escrita |
+| "quiero hablar con una persona" | *Regla* | Muestra el botón de WhatsApp de una vez |
 
 ## ¿Cómo funciona?
 
 ```
 Mensaje → Limpieza → TF-IDF → Regresión logística → ¿Confianza ≥ 35 %?
                                                      ├─ Sí → Extrae datos → Responde con animación
-                                                     └─ No → Pasa la conversación a una persona
+                                                     └─ No → ¿Quieres hablar con una persona? → Sí → WhatsApp
 ```
 
 1. **Limpieza del texto:** minúsculas, sin tildes, sin emojis ni signos.
@@ -32,6 +34,7 @@ Mensaje → Limpieza → TF-IDF → Regresión logística → ¿Confianza ≥ 35
 3. **Regresión logística:** clasifica el mensaje en una de seis intenciones (pedido, precio, domicilio, cambio, opinión u otro) y da su nivel de confianza. Se eligió frente a Naive Bayes porque fue más precisa y estable (F1 de 0,98 en validación cruzada, frente a 0,91).
 4. **Extracción de información:** diccionarios y expresiones regulares para encontrar el producto, el tamaño, la fecha y el domicilio.
 5. **Respuesta animada:** la chef se mueve según su ánimo: feliz, atenta, apenada o pensativa.
+6. **Pasar con una persona:** si no está segura, si es una pregunta que no aprendió (como el horario) o si el cliente lo pide, ofrece hablar con el equipo. Si el cliente dice que sí, aparece un botón que abre WhatsApp con su pregunta ya escrita. El número está en `cerebro.js` (`WHATSAPP`).
 
 El modelo se entrenó en **Python (scikit-learn)** y se exportó a `modelo.json`. La página repite los mismos cálculos en **JavaScript**, así que funciona directamente en el navegador, sin servidor.
 
@@ -88,7 +91,7 @@ El script crea `modelo.json` y `modelo.js`. El notebook `entrenamiento/Chef_Sola
 
 - Entrenado con **mensajes simulados**: no se usaron datos reales de clientes.
 - La chef **se presenta como asistente automático** y, si no está segura, pasa la conversación a una persona.
-- Es un **prototipo**: no está conectado a WhatsApp ni guarda pedidos. La página no envía ni almacena los mensajes que se escriben.
+- Es un **prototipo**: no guarda pedidos. La página no envía ni almacena los mensajes; el botón de WhatsApp solo abre el chat con el mensaje escrito y es el cliente quien decide enviarlo.
 
 ## Equipo
 

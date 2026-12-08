@@ -5,7 +5,7 @@
 const chat = document.getElementById("chat");
 const caja = document.getElementById("caja");
 const formulario = document.getElementById("formulario");
-const NOMBRE_TIPO = { pedido: "pedido", precio: "precio", domicilio: "domicilio", cambio: "cambio de pedido", opinion: "opinión", otro: "otro", "no estoy segura": "no estoy segura" };
+const NOMBRE_TIPO = { pedido: "pedido", precio: "precio", domicilio: "domicilio", cambio: "cambio de pedido", opinion: "opinión", otro: "otro", "no estoy segura": "no estoy segura", "hablar con una persona": "hablar con una persona" };
 const EMOJI = { feliz: "😊", atenta: "📝", apenada: "😔", pensativa: "🤔" };
 
 // Evita que el texto del cliente se interprete como HTML
@@ -24,12 +24,16 @@ function mensajeCliente(texto) {
 }
 
 function mensajeChef(r, mostrarEtiqueta = true) {
+  const confianza = r.confianza === null || r.confianza === undefined
+    ? "respuesta por regla" : `confianza ${Math.round(r.confianza * 100)} %`;
   const etiqueta = mostrarEtiqueta
-    ? `<div class="etiqueta">Tipo detectado: ${NOMBRE_TIPO[r.tipo] || r.tipo} · confianza ${Math.round(r.confianza * 100)} %</div>` : "";
+    ? `<div class="etiqueta">Tipo detectado: ${NOMBRE_TIPO[r.tipo] || r.tipo} · ${confianza}</div>` : "";
+  const botones = r.ofrecerPersona
+    ? `<div class="respuestas-rapidas"><button>Sí, por favor</button><button>No, gracias</button></div>` : "";
   chat.insertAdjacentHTML("beforeend",
     `<div class="fila">
        <img class="avatar ${r.animo}" src="img/chef_cara.png" alt="Chef Sola ${r.animo}">
-       <div><div class="burbuja chefb"><span class="nombre">${NOMBRE_CHEF}</span> ${EMOJI[r.animo]}<br>${r.texto}</div>${etiqueta}</div>
+       <div><div class="burbuja chefb"><span class="nombre">${NOMBRE_CHEF}</span> ${EMOJI[r.animo]}<br>${r.texto}</div>${botones}${etiqueta}</div>
      </div>`);
   bajar();
 }
@@ -56,6 +60,13 @@ function enviar(texto) {
 }
 
 formulario.addEventListener("submit", e => { e.preventDefault(); enviar(caja.value); });
+// Botones "Sí, por favor" / "No, gracias": responden como si el cliente lo escribiera
+chat.addEventListener("click", e => {
+  const b = e.target.closest(".respuestas-rapidas button");
+  if (!b) return;
+  document.querySelectorAll(".respuestas-rapidas").forEach(d => d.remove());
+  enviar(b.textContent);
+});
 document.querySelectorAll("#sugerencias button").forEach(b => b.addEventListener("click", () => enviar(b.textContent)));
 
 // Cargar el modelo entrenado y saludar.

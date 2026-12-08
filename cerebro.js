@@ -7,6 +7,22 @@
 const NOMBRE_CHEF = "Chef Sola";
 const NEGOCIO = "Lindos Detalles";
 const UMBRAL_CONFIANZA = 0.35;   // por debajo de esto, la chef no adivina
+const WHATSAPP = "573506754398";  // número del equipo (con indicativo de Colombia, sin + ni espacios)
+
+// Si la chef ofreció pasar con una persona, aquí guarda la pregunta del cliente
+// para enviarla escrita por WhatsApp si el cliente dice que sí.
+let preguntaPendiente = null;
+
+// Enlace que abre WhatsApp con el mensaje ya escrito (lo envía el cliente, no la chef)
+function enlaceWhatsApp(pregunta) {
+  let texto = `Hola ${NEGOCIO}, vengo de la ${NOMBRE_CHEF}.`;
+  if (pregunta) texto += ` Mi pregunta es: "${pregunta}"`;
+  return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texto)}`;
+}
+
+function botonWhatsApp(pregunta) {
+  return `<br><a class="boton-whatsapp" href="${enlaceWhatsApp(pregunta)}" target="_blank" rel="noopener">💬 Hablar por WhatsApp</a>`;
+}
 
 let MODELO = null;   // se llena con modelo.json
 
@@ -101,11 +117,39 @@ function extraer(mensaje) {
 // 5. Decidir la respuesta y el ánimo de la chef
 function responder(mensaje) {
   const t = limpiar(mensaje);
+
+  // a) ¿Está contestando a "¿Quieres hablar con una persona?"
+  if (preguntaPendiente !== null) {
+    const pregunta = preguntaPendiente;
+    preguntaPendiente = null;
+    const corto = t.split(" ").length <= 4;
+    if (corto && /^(si+|sip|claro|dale|ok|okay|bueno|listo|de una|por favor|porfa|va)\b/.test(t)) {
+      return { tipo: "hablar con una persona", animo: "feliz", confianza: null,
+        texto: "¡Listo! 💁‍♀️ Toca el botón para escribirle al equipo por WhatsApp. Tu pregunta ya va escrita, solo dale enviar." + botonWhatsApp(pregunta) };
+    }
+    if (corto && /^(no+|nop|nel|asi esta bien|tranquila|despues)\b/.test(t)) {
+      return { tipo: "otro", animo: "feliz", confianza: null,
+        texto: "¡Está bien! 😊 Si necesitas algo más, aquí estoy: pedidos, precios o domicilios." };
+    }
+    // si escribe otra cosa, se atiende como un mensaje nuevo
+  }
+
+  // b) El cliente pide directamente hablar con una persona
+  if (/(hablar|comunicar|comuniqu|contactar|atienda|pasar).*(persona|humano|asesor|alguien|equipo|duena)|\basesor|\bhumano/.test(t)) {
+    return { tipo: "hablar con una persona", animo: "feliz", confianza: null,
+      texto: `¡Claro! 💁‍♀️ Toca el botón para escribirle al equipo de ${NEGOCIO} por WhatsApp.` + botonWhatsApp(null) };
+  }
+
   const { tipo, confianza } = clasificar(mensaje);
 
-  if (confianza < UMBRAL_CONFIANZA) {
-    return { tipo: "no estoy segura", animo: "pensativa", confianza,
-      texto: `Mmm… no estoy segura de haberte entendido 🤔. Te comunico con el equipo de ${NEGOCIO} para ayudarte mejor.` };
+  // c) Preguntas de horario: el modelo no las aprendió (no había ejemplos), así que
+  //    no adivina y ofrece pasar con una persona
+  const esHorario = /(a que hora|horario|abren|cierran|abierto|atienden)/.test(t) && tipo !== "pedido";
+
+  if (confianza < UMBRAL_CONFIANZA || esHorario) {
+    preguntaPendiente = mensaje;
+    return { tipo: "no estoy segura", animo: "pensativa", confianza, ofrecerPersona: true,
+      texto: `Mmm… no estoy segura de haberte entendido 🤔. ¿Quieres que te comunique con una persona del equipo de ${NEGOCIO}?` };
   }
 
   let texto, animo;
@@ -127,7 +171,9 @@ function responder(mensaje) {
     if (/^(hola+|buenas?|buen dia|buenos dias|buenas tardes|buenas noches|como estan| )+$/.test(t)) {
       texto = "¡Hola! 😊 Puedo tomar tu pedido, darte precios o contarte de los domicilios. ¿Qué necesitas?"; animo = "feliz";
     } else {
-      texto = `Para eso te comunico con una persona del equipo de ${NEGOCIO} 💁‍♀️. ¡Ya te responden!`; animo = "atenta";
+      preguntaPendiente = mensaje;
+      texto = `Para eso es mejor que te atienda una persona del equipo de ${NEGOCIO} 💁‍♀️. ¿Quieres que te comunique?`; animo = "atenta";
+      return { tipo, animo, confianza, texto, ofrecerPersona: true };
     }
   } else {  // opinión
     if (/no me gusto|seca|desabrid|tarde|aplastad|muy dulce/.test(t)) {
@@ -140,4 +186,4 @@ function responder(mensaje) {
 }
 
 // Para poder probar el cerebro fuera del navegador (Node.js)
-if (typeof module !== "undefined") module.exports = { limpiar, clasificar, extraer, responder, cargar: m => (MODELO = m) };
+if (typeof module !== "undefined") module.exports = { limpiar, clasificar, extraer, responder, enlaceWhatsApp, cargar: m => (MODELO = m) };
