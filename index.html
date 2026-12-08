@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chef Sola · Asistente virtual de Lindos Detalles</title>
+  <meta name="description" content="Prototipo de chatbot con Procesamiento de Lenguaje Natural para tomar pedidos de tortas y anchetas.">
+  <link rel="icon" href="img/chef_cara.png">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <main class="app">
+    <header class="cabecera">
+      <img class="chef-completa" src="img/chef.png" alt="Chef Sola, la pastelera virtual">
+      <div>
+        <h1>Chef Sola</h1>
+        <p class="negocio">Lindos Detalles · Tortas y anchetas</p>
+        <p class="estado"><span class="punto"></span> Asistente virtual · prototipo con IA (NLP)</p>
+      </div>
+    </header>
+
+    <section id="chat" class="chat" aria-live="polite"></section>
+
+    <div class="sugerencias" id="sugerencias">
+      <span>Prueba:</span>
+      <button>quiero una envinada de 1 libra pa el 24 con domicilio</button>
+      <button>cuánto vale la ancheta?</button>
+      <button>hacen domicilios a suba?</button>
+      <button>mejor cámbienme el flan por una de 3 leches</button>
+      <button>la torta llegó aplastada</button>
+      <button>hola buenas tardes</button>
+      <button>a qué hora abren?</button>
+    </div>
+
+    <form id="formulario" class="entrada" autocomplete="off">
+      <input id="caja" type="text" placeholder="Escribe tu mensaje como si fuera WhatsApp…" aria-label="Mensaje">
+      <button type="submit" aria-label="Enviar">➤</button>
+    </form>
+
+    <footer class="pie">
+      Prototipo académico · Inteligencia Artificial, Universidad Piloto de Colombia · Grupo 12.<br>
+      Entrenado con mensajes simulados. No guarda ni envía tus mensajes.
+    </footer>
+  </main>
+
+  <script src="modelo.js"></script>
+  <script src="cerebro.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

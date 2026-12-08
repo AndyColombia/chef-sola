@@ -1,0 +1,139 @@
+/* =============================================================
+   Chef Sola · Estilos y animaciones
+   Colores de Lindos Detalles: rosado fuerte, rosado claro y crema
+   ============================================================= */
+:root {
+  --rosado: #C2185B;
+  --rosado-oscuro: #8E1650;
+  --rosado-claro: #F3C1D3;
+  --crema: #FFF7F9;
+  --texto: #3E2723;
+  --cafe: #8D6E63;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--texto);
+  background: linear-gradient(160deg, #FCE4EC 0%, #FFF7F9 55%, #F8E1E7 100%);
+  display: flex;
+  justify-content: center;
+  padding: 24px 12px;
+}
+
+.app {
+  width: 100%;
+  max-width: 760px;
+  background: white;
+  border-radius: 22px;
+  box-shadow: 0 12px 40px rgba(142, 22, 80, .15);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-self: flex-start;
+}
+
+/* ---------- Cabecera ---------- */
+.cabecera {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 24px 0;
+  background: linear-gradient(120deg, var(--rosado-oscuro), var(--rosado));
+  color: white;
+}
+.chef-completa { height: 150px; align-self: flex-end; animation: respira 4s ease-in-out infinite; }
+.cabecera h1 { margin: 0; font-size: 30px; letter-spacing: .5px; }
+.negocio { margin: 2px 0 6px; font-size: 15px; opacity: .95; }
+.estado { margin: 0 0 14px; font-size: 13px; opacity: .9; display: flex; align-items: center; gap: 6px; }
+.punto { width: 9px; height: 9px; border-radius: 50%; background: #7CFC9B; box-shadow: 0 0 6px #7CFC9B; }
+
+/* ---------- Chat ---------- */
+.chat {
+  height: 460px;
+  overflow-y: auto;
+  padding: 18px;
+  background: var(--crema);
+  scroll-behavior: smooth;
+}
+.fila { display: flex; align-items: flex-end; gap: 10px; margin: 12px 0; animation: aparece .35s ease; }
+.fila.cliente { justify-content: flex-end; }
+
+.burbuja { padding: 10px 14px; border-radius: 16px; max-width: 78%; font-size: 15px; line-height: 1.45; }
+.cliente .burbuja { background: var(--rosado); color: white; border-bottom-right-radius: 4px; }
+.chefb { background: white; border: 1px solid var(--rosado-claro); border-bottom-left-radius: 4px; }
+.nombre { font-weight: bold; color: var(--rosado-oscuro); }
+.etiqueta { font-size: 11px; color: var(--cafe); margin: 4px 0 0 4px; }
+
+.avatar {
+  width: 64px; height: 64px; flex-shrink: 0;
+  border-radius: 50%; object-fit: cover;
+  border: 3px solid var(--rosado-claro); background: white;
+}
+
+/* "Escribiendo…" */
+.escribiendo span {
+  display: inline-block; width: 8px; height: 8px; margin: 0 2px;
+  border-radius: 50%; background: var(--rosado-claro);
+  animation: puntos 1s infinite;
+}
+.escribiendo span:nth-child(2) { animation-delay: .15s; }
+.escribiendo span:nth-child(3) { animation-delay: .3s; }
+
+/* ---------- Ánimos de la chef ---------- */
+.feliz     { animation: saltito .9s ease 2; }
+.atenta    { animation: asiente 1s ease 2; }
+.apenada   { animation: triste 1.6s ease 1; filter: saturate(.55); }
+.pensativa { animation: duda 1.4s ease 2; }
+
+@keyframes saltito { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-12px); } }
+@keyframes asiente { 0%,100% { transform: rotate(0); } 30% { transform: rotate(6deg); } 70% { transform: rotate(-6deg); } }
+@keyframes triste  { 0% { transform: translateY(0); } 50% { transform: translateY(6px) scale(.96); } 100% { transform: translateY(0); } }
+@keyframes duda    { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-10deg); } }
+@keyframes respira { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes aparece { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes puntos  { 0%,100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(-5px); opacity: 1; } }
+
+/* ---------- Sugerencias ---------- */
+.sugerencias {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+  padding: 10px 16px; border-top: 1px solid #F8E1E7; font-size: 13px; color: var(--cafe);
+}
+.sugerencias button {
+  border: 1px solid var(--rosado-claro); background: white; color: var(--rosado-oscuro);
+  border-radius: 999px; padding: 5px 11px; font-size: 13px; cursor: pointer; transition: .2s;
+}
+.sugerencias button:hover { background: var(--rosado); color: white; border-color: var(--rosado); }
+
+/* ---------- Caja de texto ---------- */
+.entrada { display: flex; gap: 10px; padding: 12px 16px 16px; }
+.entrada input {
+  flex: 1; padding: 12px 16px; font-size: 15px;
+  border: 2px solid var(--rosado-claro); border-radius: 999px; outline: none;
+}
+.entrada input:focus { border-color: var(--rosado); }
+.entrada button {
+  width: 48px; height: 48px; border: none; border-radius: 50%;
+  background: var(--rosado); color: white; font-size: 20px; cursor: pointer; transition: .2s;
+}
+.entrada button:hover { background: var(--rosado-oscuro); transform: scale(1.05); }
+
+.pie { text-align: center; font-size: 11.5px; color: var(--cafe); padding: 0 16px 14px; line-height: 1.5; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 560px) {
+  body { padding: 0; }
+  .app { border-radius: 0; height: 100vh; height: 100dvh; }
+  .cabecera { flex-shrink: 0; padding: 10px 16px 0; }
+  .chef-completa { height: 95px; }
+  .cabecera h1 { font-size: 24px; }
+  .chat { flex: 1; height: auto; padding: 12px; }
+  .sugerencias { flex-wrap: nowrap; overflow-x: auto; flex-shrink: 0; }
+  .sugerencias button { white-space: nowrap; }
+  .sugerencias span { display: none; }
+  .pie { display: none; }
+  .avatar { width: 48px; height: 48px; }
+}
